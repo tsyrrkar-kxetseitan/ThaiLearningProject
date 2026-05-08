@@ -1,0 +1,44 @@
+## Ignore Visual Studio temporary files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build results
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+## NuGet packages (do NOT commit packages)
+**/packages/*
+!**/packages/repositories.config
+!**/packages/*.targets
+
+## Entity Framework
+*.jfm
+*.edmx.diagram
+
+## IIS Express
+*.csdef
+*.csx/
+*.build/
+PublishProfiles/
+*.pubxml
+*.pubxml.user
+
+## Database files if too large – EXCLUDE them
+# (uncomment if your .mdf is >10MB)
+# **/*.mdf
+# **/*.ldf
+
+## Windows image files (if you have any)
+*.png
+*.jpg
+*.jpeg
+
+## General
+*.log
+*.tmp
+Thumbs.db

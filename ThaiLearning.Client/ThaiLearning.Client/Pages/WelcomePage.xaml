@@ -1,0 +1,115 @@
+<Page x:Class="ThaiLearning.Client.Pages.WelcomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{ThemeResource PageBackground}">
+
+    <Grid>
+        <Image Source="ms-appx:///Assets/thai_background.jpg" Stretch="UniformToFill" Opacity="0.25"
+               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <!-- Unauthenticated View -->
+        <StackPanel x:Name="UnauthPanel" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16" Visibility="Collapsed">
+            <Border Background="#40162447" CornerRadius="20" Padding="60,40">
+                <StackPanel Spacing="16" HorizontalAlignment="Center">
+                    <TextBlock Text="🇹🇭" FontSize="64" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Welcome!" FontSize="52" FontWeight="Bold"
+                               Foreground="{ThemeResource AccentGold}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="ยินดีต้อนรับ!" FontSize="40" FontWeight="SemiBold"
+                               Foreground="{ThemeResource PrimaryRed}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Your journey to learn the Thai language starts here."
+                               FontSize="18" HorizontalAlignment="Center" TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextGray}" MaxWidth="400" TextAlignment="Center"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20" Margin="0,24,0,0">
+                        <Button Content="Sign Up" Width="150" Height="48"
+                                Background="{ThemeResource PrimaryRed}" Foreground="White" FontSize="16"
+                                CornerRadius="8" Click="SignUp_Click"/>
+                        <Button Content="Log In" Width="150" Height="48"
+                                Background="{ThemeResource AccentGold}" Foreground="#1B1B2F" FontSize="16"
+                                CornerRadius="8" Click="Login_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Authenticated View (Dashboard) -->
+        <ScrollViewer x:Name="AuthPanel" Visibility="Collapsed">
+            <Grid Padding="32">
+                <StackPanel Spacing="32" MaxWidth="1000" HorizontalAlignment="Stretch">
+                    <!-- Greeting Section -->
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="WelcomeGreeting" FontSize="42" FontWeight="Bold" Foreground="{ThemeResource AccentGold}"/>
+                        <TextBlock Text="Ready to continue your Thai learning journey?" FontSize="18" Foreground="{ThemeResource TextGray}"/>
+                    </StackPanel>
+
+                    <!-- Stats Dashboard -->
+                    <Border Background="{ThemeResource CardBackground}" Padding="24" CornerRadius="12" BorderBrush="#20FFFFFF" BorderThickness="1">
+                        <StackPanel Spacing="16">
+                            <TextBlock Text="📊 Your Learning Progress" FontSize="22" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryBlue}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <StackPanel Grid.Column="0" Spacing="8" HorizontalAlignment="Center">
+                                    <TextBlock Text="📖 Words Searched" FontSize="14" Foreground="{ThemeResource TextGray}" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="DashWords" FontSize="36" FontWeight="Bold" Foreground="{ThemeResource MidClassColor}" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="1" Spacing="8" HorizontalAlignment="Center">
+                                    <TextBlock Text="📚 Texts Read" FontSize="14" Foreground="{ThemeResource TextGray}" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="DashTexts" FontSize="36" FontWeight="Bold" Foreground="{ThemeResource LowClassColor}" HorizontalAlignment="Center"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Spacing="8" HorizontalAlignment="Center">
+                                    <TextBlock Text="📐 Patterns Learned" FontSize="14" Foreground="{ThemeResource TextGray}" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="DashPatterns" FontSize="36" FontWeight="Bold" Foreground="{ThemeResource HighClassColor}" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Quick Guides Section -->
+                    <TextBlock Text="🧭 Quick Guides" FontSize="26" FontWeight="Bold" Foreground="{ThemeResource AccentGold}"/>
+                    
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Guide 1 -->
+                        <Border Grid.Column="0" Background="{ThemeResource CardBackground}" Padding="20" CornerRadius="8" BorderBrush="#20FFFFFF" BorderThickness="1">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="📖 Dictionary" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryRed}"/>
+                                <TextBlock Text="Use the dictionary to translate words from English to Thai or Thai to English. Click the play button to hear the correct pronunciation!" 
+                                           FontSize="14" Foreground="{ThemeResource TextLight}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Guide 2 -->
+                        <Border Grid.Column="1" Background="{ThemeResource CardBackground}" Padding="20" CornerRadius="8" BorderBrush="#20FFFFFF" BorderThickness="1">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="📚 Courses" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryBlue}"/>
+                                <TextBlock Text="Read Thai texts tailored to your level. We recommend starting with 'Beginner' greetings. Try to identify the tone rules!" 
+                                           FontSize="14" Foreground="{ThemeResource TextLight}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Guide 3 -->
+                        <Border Grid.Column="2" Background="{ThemeResource CardBackground}" Padding="20" CornerRadius="8" BorderBrush="#20FFFFFF" BorderThickness="1">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="📐 Grammar" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource AccentGold}"/>
+                                <TextBlock Text="Understand how Thai sentences are structured. Don't forget to mark patterns as 'Understood' to track your progress." 
+                                           FontSize="14" Foreground="{ThemeResource TextLight}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

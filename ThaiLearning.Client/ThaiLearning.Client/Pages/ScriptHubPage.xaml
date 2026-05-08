@@ -1,0 +1,126 @@
+<Page x:Class="ThaiLearning.Client.Pages.ScriptHubPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{ThemeResource PageBackground}">
+
+    <Grid>
+        <Image Source="ms-appx:///Assets/thai_background.jpg" Stretch="UniformToFill" Opacity="0.1"/>
+
+        <Grid Padding="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <TextBlock Grid.Row="0" Text="🔤 Thai Script Hub" FontSize="28" FontWeight="Bold"
+                       Foreground="{ThemeResource AccentGold}" Margin="0,0,0,12"/>
+
+            <!-- Category Tabs -->
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,16">
+                <RadioButton Content="Consonants" GroupName="ScriptCategory" Tag="cons"
+                             Checked="Category_Checked" IsChecked="True"
+                             Foreground="{ThemeResource TextLight}" FontSize="14"/>
+                <RadioButton Content="Vowels &amp; Diphthongs" GroupName="ScriptCategory" Tag="vow"
+                             Checked="Category_Checked"
+                             Foreground="{ThemeResource TextLight}" FontSize="14"/>
+                <RadioButton Content="Tone Marks" GroupName="ScriptCategory" Tag="tonem"
+                             Checked="Category_Checked"
+                             Foreground="{ThemeResource TextLight}" FontSize="14"/>
+                <RadioButton Content="Tone Rules" GroupName="ScriptCategory" Tag="toner"
+                             Checked="Category_Checked"
+                             Foreground="{ThemeResource TextLight}" FontSize="14"/>
+            </StackPanel>
+
+            <!-- Class Legend (shown for consonants) -->
+            <StackPanel x:Name="ClassLegend" Grid.Row="1" Orientation="Horizontal" Spacing="16"
+                        HorizontalAlignment="Right" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Border Width="14" Height="14" CornerRadius="3" Background="{ThemeResource MidClassColor}"/>
+                    <TextBlock Text="Mid" Foreground="{ThemeResource TextGray}" FontSize="12"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Border Width="14" Height="14" CornerRadius="3" Background="{ThemeResource HighClassColor}"/>
+                    <TextBlock Text="High" Foreground="{ThemeResource TextGray}" FontSize="12"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Border Width="14" Height="14" CornerRadius="3" Background="{ThemeResource LowClassColor}"/>
+                    <TextBlock Text="Low" Foreground="{ThemeResource TextGray}" FontSize="12"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Grid of items -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <GridView x:Name="ItemsGrid" IsItemClickEnabled="True" ItemClick="Item_Click"
+                              SelectionMode="None" Padding="0">
+                        <GridView.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <ItemsWrapGrid Orientation="Horizontal" MaximumRowsOrColumns="11"
+                                               ItemWidth="90" ItemHeight="100"/>
+                            </ItemsPanelTemplate>
+                        </GridView.ItemsPanel>
+                        <GridView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="82" Height="90" CornerRadius="8"
+                                        Background="{Binding ClassBrush}" Margin="2"
+                                        BorderBrush="#40FFFFFF" BorderThickness="1"
+                                        PointerEntered="Card_PointerEntered"
+                                        PointerExited="Card_PointerExited">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="{Binding Symbol}" FontSize="32" FontFamily="{ThemeResource ThaiFontFamily}" FontWeight="Bold"
+                                                   HorizontalAlignment="Center" Foreground="White"/>
+                                        <TextBlock Text="{Binding Sound}" FontSize="11"
+                                                   HorizontalAlignment="Center" Foreground="#CCFFFFFF"/>
+                                        <TextBlock Text="{Binding SubLabel}" FontSize="9"
+                                                   HorizontalAlignment="Center" Foreground="#99FFFFFF"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </GridView.ItemTemplate>
+                    </GridView>
+
+                    <!-- Tone Rules Chart Image (shown instead of grid) -->
+                    <Border x:Name="ToneRulesPanel" Visibility="Collapsed"
+                            Background="{ThemeResource CardBackground}" Padding="16" CornerRadius="12"
+                            BorderBrush="#20FFFFFF" BorderThickness="1">
+                        <StackPanel Spacing="12">
+                            <Image Source="ms-appx:///Assets/Thai_Tone_Rules.jpg" Stretch="Uniform"
+                                   MaxHeight="500" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Detail Panel -->
+            <Border Grid.Row="3" x:Name="DetailPanel" Visibility="Collapsed"
+                    Background="{ThemeResource CardBackground}" Padding="24" CornerRadius="12" Margin="0,12,0,0"
+                    BorderBrush="#30FFFFFF" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="DetailSymbol" FontSize="72" FontFamily="{ThemeResource ThaiFontFamily}" FontWeight="Bold"
+                               Foreground="{ThemeResource AccentGold}" VerticalAlignment="Center"
+                               Margin="0,0,24,0"/>
+                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                        <TextBlock x:Name="DetailName" FontSize="20" FontWeight="SemiBold"
+                                   Foreground="{ThemeResource TextLight}"/>
+                        <TextBlock x:Name="DetailIPA" FontSize="16"
+                                   Foreground="{ThemeResource PrimaryRed}"/>
+                        <TextBlock x:Name="DetailExtra" FontSize="14" TextWrapping="Wrap"
+                                   Foreground="{ThemeResource TextGray}"/>
+                    </StackPanel>
+                    <Button Grid.Column="2" x:Name="PlaySoundBtn" Content="🔊 Play"
+                            Click="PlaySound_Click" VerticalAlignment="Center"
+                            Background="{ThemeResource PrimaryRed}" Foreground="White"
+                            CornerRadius="8" Padding="16,8"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,30 @@
+<Page x:Class="ThaiLearning.Client.Pages.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{ThemeResource PageBackground}">
+
+    <Grid>
+        <Image Source="ms-appx:///Assets/thai_background.jpg" Stretch="UniformToFill" Opacity="0.15"/>
+        <Border Background="#60162447" CornerRadius="16" Padding="40,32"
+                VerticalAlignment="Center" HorizontalAlignment="Center"
+                Width="400" BorderBrush="#30FFFFFF" BorderThickness="1">
+            <StackPanel Spacing="16">
+                <TextBlock Text="🔐 Log In" FontSize="28" FontWeight="Bold"
+                           Foreground="{ThemeResource AccentGold}" HorizontalAlignment="Center"/>
+                <TextBox x:Name="EmailBox" PlaceholderText="Email"
+                         Background="{ThemeResource CardBackground}" Foreground="{ThemeResource TextLight}"
+                         BorderBrush="#40FFFFFF"/>
+                <PasswordBox x:Name="PasswordBox" PlaceholderText="Password"
+                             Background="{ThemeResource CardBackground}" Foreground="{ThemeResource TextLight}"
+                             BorderBrush="#40FFFFFF"/>
+                <Button Content="Log In" Background="{ThemeResource PrimaryRed}" Foreground="White"
+                        Click="LoginButton_Click" Height="45" FontSize="16"
+                        HorizontalAlignment="Stretch" CornerRadius="8"/>
+                <TextBlock x:Name="MessageText" Foreground="{ThemeResource PrimaryRed}" TextWrapping="Wrap"
+                           HorizontalAlignment="Center"/>
+                <HyperlinkButton Content="Don't have an account? Sign Up" Click="GoToRegister_Click"
+                                 Foreground="{ThemeResource PrimaryBlue}" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

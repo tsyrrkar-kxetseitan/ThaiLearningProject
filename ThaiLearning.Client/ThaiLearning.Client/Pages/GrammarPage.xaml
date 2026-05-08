@@ -1,0 +1,106 @@
+<Page x:Class="ThaiLearning.Client.Pages.GrammarPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{ThemeResource PageBackground}">
+
+    <Grid>
+        <Image Source="ms-appx:///Assets/thai_background.jpg" Stretch="UniformToFill" Opacity="0.08"/>
+    <Grid Padding="32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="12" Margin="0,0,0,16">
+            <TextBlock Text="📐 Grammar Patterns" FontSize="28" FontWeight="Bold" Foreground="{ThemeResource AccentGold}"/>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <ComboBox x:Name="LevelFilter" PlaceholderText="All Levels" Width="120">
+                    <ComboBoxItem Content="All" Tag=""/>
+                    <ComboBoxItem Content="A1" Tag="A1"/>
+                    <ComboBoxItem Content="A2" Tag="A2"/>
+                    <ComboBoxItem Content="B1" Tag="B1"/>
+                    <ComboBoxItem Content="B2" Tag="B2"/>
+                </ComboBox>
+                <ComboBox x:Name="CategoryFilter" PlaceholderText="All Categories" Width="160">
+                    <ComboBoxItem Content="All" Tag=""/>
+                    <ComboBoxItem Content="Word Order" Tag="Word Order"/>
+                    <ComboBoxItem Content="Classifiers" Tag="Classifiers"/>
+                    <ComboBoxItem Content="Particles" Tag="Particles"/>
+                    <ComboBoxItem Content="Modifiers" Tag="Modifiers"/>
+                    <ComboBoxItem Content="Verbs" Tag="Verbs"/>
+                    <ComboBoxItem Content="Questions" Tag="Questions"/>
+                </ComboBox>
+                <Button Content="Apply Filter" Click="ApplyFilter_Click"
+                        Background="{ThemeResource PrimaryRed}" Foreground="White" Height="40"
+                        CornerRadius="8" Padding="16,0"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="1.2*"/>
+            </Grid.ColumnDefinitions>
+
+            <ListView x:Name="GrammarList" SelectionChanged="GrammarList_SelectionChanged" Margin="0,0,12,0">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{ThemeResource CardBackground}" Padding="12" CornerRadius="8" Margin="0,0,0,4">
+                            <StackPanel Spacing="4">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Border Background="{ThemeResource PrimaryRed}" Padding="6,2" CornerRadius="4">
+                                        <TextBlock Text="{Binding Level}" FontSize="11" Foreground="White" FontWeight="Bold"/>
+                                    </Border>
+                                    <Border Background="#40FFFFFF" Padding="6,2" CornerRadius="4">
+                                        <TextBlock Text="{Binding Category}" FontSize="11" Foreground="{ThemeResource TextGray}"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold"
+                                           Foreground="{ThemeResource TextLight}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Structure}" FontSize="12"
+                                           Foreground="{ThemeResource TextGray}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <ScrollViewer Grid.Column="1">
+                <Border x:Name="DetailBorder" Visibility="Collapsed"
+                        Background="{ThemeResource CardBackground}" Padding="24" CornerRadius="12"
+                        BorderBrush="#20FFFFFF" BorderThickness="1">
+                    <StackPanel Spacing="16">
+                        <TextBlock x:Name="DetailTitle" FontSize="22" FontWeight="Bold"
+                                   Foreground="{ThemeResource AccentGold}"/>
+                        <Border Background="#20FFFFFF" Padding="12" CornerRadius="8">
+                            <TextBlock x:Name="DetailStructure" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{ThemeResource PrimaryBlue}"/>
+                        </Border>
+                        <TextBlock x:Name="DetailDesc" TextWrapping="Wrap" FontSize="14"
+                                   Foreground="{ThemeResource TextLight}"/>
+                        <Border Background="#15E94560" Padding="16" CornerRadius="8">
+                            <StackPanel Spacing="6">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="Example:" FontSize="12" Foreground="{ThemeResource TextGray}"
+                                               VerticalAlignment="Center"/>
+                                    <Button x:Name="PlayGrammarBtn" Content="🔊 Play" Click="PlayGrammar_Click"
+                                            Background="{ThemeResource PrimaryRed}" Foreground="White"
+                                            CornerRadius="6" Padding="10,4" FontSize="12"/>
+                                </StackPanel>
+                                <TextBlock x:Name="DetailThai" FontSize="{ThemeResource ThaiFontSize}" FontFamily="{ThemeResource ThaiFontFamily}" Foreground="{ThemeResource AccentGold}"
+                                           TextWrapping="Wrap"/>
+                                <TextBlock x:Name="DetailTrans" FontSize="16" TextWrapping="Wrap"
+                                           Foreground="{ThemeResource TextLight}"/>
+                                <TextBlock x:Name="DetailIPA" FontSize="13"
+                                           Foreground="{ThemeResource PrimaryRed}"/>
+                            </StackPanel>
+                        </Border>
+                        <CheckBox x:Name="UnderstoodCheckBox" Content="✅ I understood this pattern"
+                                  Foreground="{ThemeResource TextLight}" Checked="Understood_Checked"/>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+    </Grid>
+</Page>

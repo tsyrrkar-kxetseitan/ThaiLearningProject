@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ThaiLearning.Client (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "ThaiLearning.Client (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
